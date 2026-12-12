@@ -1,122 +1,169 @@
-.ai-modal-window { 
+.ai-modal-window {
   display: flex;
-  justify-content: center;
   align-items: flex-end;
   position: fixed;
+  z-index: 1000;
+  top: 0;
+  right: 0;
+  height: 100dvh;
 }
 
 .ai-modal-closed {
-  top: 0;
-  right: -35%;
+  pointer-events: none;
+}
+
+.ai-modal-closed .ai-modal-btn,
+.ai-modal-open {
+  pointer-events: auto;
 }
 
 .ai-modal-open {
-  top: 0;
-  right: 0;
+  width: min(640px, 100vw);
 }
 
 .ai-modal-btn {
   width: 75px;
   height: 75px;
+  flex: 0 0 75px;
   font-size: 2rem;
-  margin-bottom: 40px;
-  margin-right: 60px;
+  margin: 0 20px 20px 0;
   border: solid 3px var(--complementary-color);
   background-color: var(--secondary-color);
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 1001;
 }
 
 .assistant-container {
-  
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	align-items: center;
-	gap: 10px;
-	width: 600px;
-	height: 1000px;
-	background-color: var(--main-color);
-	border: solid 3px var(--complementary-color);
-	box-shadow: var(--box-shadow);
-	border-radius: 20px;
-	margin: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 600px;
+  max-width: calc(100vw - 20px);
+  height: min(800px, calc(100dvh - 40px));
+  max-height: calc(100dvh - 40px);
+  background-color: var(--main-color);
+  border: solid 3px var(--complementary-color);
+  box-shadow: var(--box-shadow);
+  border-radius: 20px;
+  margin: 20px;
+}
+
+.ai-modal-closed .assistant-container {
+  display: none;
+}
+
+.ai-modal-open .ai-modal-btn {
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  width: 50px;
+  height: 50px;
+  flex-basis: 50px;
+  margin: 0;
+  font-size: 1.25rem;
 }
 
 .ai-scroll-area {
-	height: 80%;
-	width: 90%;
-	overflow-y: auto;
-	overflow: auto;
-	scroll-behavior: smooth;
+  height: 80%;
+  min-height: 0;
+  width: 90%;
+  overflow-y: auto;
+  scroll-behavior: smooth;
   background-color: var(--secondary-color);
 }
 
 .response-area {
-	display: flex;
-	flex-direction: column;
-	justify-content: flex-end;
-	width: 100%;
-	padding: 20px;
-	background-color: var(--secondary-color);
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 20px;
+  background-color: var(--secondary-color);
 }
 
 .prompt-form {
-	width: 100%;
-	display: flex;
-	justify-content: flex-start;
-	align-items: center;
-	gap: 20px;
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 20px;
 }
 
 .response-container {
-	background-color: var(--tertiary-color);
-	border: 2px solid var(--main-color);
-	border-radius: 10px;
-	padding: 10px;
-	margin-bottom: 20px;
+  background-color: var(--tertiary-color);
+  border: 2px solid var(--main-color);
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 20px;
+}
+
+.response-container p,
+.response-container ul,
+.response-container ol {
+  margin: 0 0 0.6em;
+}
+
+.response-container ul,
+.response-container ol {
+  padding-left: 1.4em;
+}
+
+.response-container > :last-child {
+  margin-bottom: 0;
 }
 
 .ai-response {
-	white-space: pre-wrap;
-	word-break: break-word;
-	font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
-	font-size: 0.95rem;
-	line-height: 1.45;
-	border-radius: 0.6rem;
-	overflow-x: auto;
+  width: 100%;
+  white-space: normal;
+  word-break: break-word;
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  border-radius: 0.6rem;
 }
 
 .response-list {
-	width: 100%;
-	padding: 0;
-	margin: 0;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  list-style: none;
 }
 
 .prompt-field {
-	background-color: var(--secondary-color);
-	border: var(--border);
-	border-radius: 20px;
-	padding: 10px;
-	width: 400px;
-	height: 100px;
-	resize: none;
+  background-color: var(--secondary-color);
+  border: var(--border);
+  border-radius: 20px;
+  padding: 10px;
+  width: 400px;
+  max-width: calc(100% - 80px);
+  height: 100px;
+  resize: none;
+}
+
+.prompt-field:disabled,
+.prompt-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
 }
 
 .prompt-btn {
-	width: 60px;
-	height: 35px;
+  width: 60px;
+  height: 35px;
 }
 
 .userPrompt {
-	background-color: var(--complementary-color);
-	color: var(--tertiary-color);
-	border: var(--border);
-	border-radius: 20px;
-	width: fit-content;
-	min-width: 100px;
-	height: fit-content;
-	padding: 10px;
-	font-weight: bold;
-	margin-bottom: 10px;
+  background-color: var(--complementary-color);
+  color: var(--tertiary-color);
+  border: var(--border);
+  border-radius: 20px;
+  width: fit-content;
+  min-width: 100px;
+  height: fit-content;
+  padding: 10px;
+  font-weight: bold;
+  margin-bottom: 10px;
 }
 
 .ai-message {
@@ -128,4 +175,25 @@
   width: fit-content;
   height: fit-content;
   padding: 10px;
+}
+
+@media (max-width: 640px) {
+  .ai-modal-open {
+    width: 100vw;
+  }
+
+  .assistant-container {
+    width: calc(100vw - 20px);
+    height: calc(100dvh - 20px);
+    max-height: calc(100dvh - 20px);
+    margin: 10px;
+  }
+
+  .prompt-form {
+    gap: 8px;
+  }
+
+  .prompt-field {
+    width: calc(100% - 68px);
+  }
 }

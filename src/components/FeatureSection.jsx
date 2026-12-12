@@ -17,7 +17,7 @@ export default function FeatureSection({ features }) {
 								A fun workflow
 							</p>
 							<p className='mt-6 text-lg/8 text-indigo-300'>
-								An easy‑to‑use, intuitive interface adds gamified elements that brighten even the busiest Monday.
+								An easy-to-use, intuitive interface adds gamified elements that brighten even the busiest Monday.
 								Complete tasks with a smile Questify turns mundane work into a rewarding game.
 							</p>
 							<dl className='mt-10 max-w-xl text-base/7 text-white lg:max-w-none'>

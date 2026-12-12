@@ -15,27 +15,40 @@ const API_BASE = import.meta.env.VITE_API_BASE_URL;
 import avatarDefault from '../assets/avatardefault.svg';
 import burgerMenuIcon from '../assets/BurgerMenuIcon.png';
 
-// more secure password
+// target SEN/schools market first other businesses second, create better motivations for SEN students
+// rethink workspace and teams flow to accommodate schools and businesses
+
+// plans
+// free (solo, no workspace or teams, pre-made store items only, free)
+// plus (1 workspace and 1 team with limit of 4 team members per team, pre-made store items and up to 3 user made store items, $5pm)
+// pro (2 workspaces and 4 teams with limit of 6 team members per team, pre-made store items and up to 5 user made store items, $15pm)
+// enterprise (5 workspaces, unlimited teams with unlimited team members per team, pre-made store items and up to 15 user made store items, $450 annually)
+// education (unlimited workspaces and unlimited teams with unlimited team members per team, must be verified, pre-made store items and unlimited user made store items, $500 annually)
+
+// more secure password, must be upper, lower, number and special character with 8 character min
 // daily quests
-// email verification
-// gaining xp, leveling up, gaining a star - logic, animations and images, tasks give 10xp, 100xp to level up, company sets star reward prices
+// gaining xp, leveling up, gaining a star - logic, animations and images, tasks give 10xp, 100xp to level up, company/school sets star reward prices
 // authenticate all routes
 // show dashboard btn on landing instead of login register if already logged in
 // forgot password link
 // Add a way to view and restore archived tasks
+// rebrand tasks to quests for school plans
+// only workspace owner can archive task or restore
+
 // show teams of workspace
 // show members of team
 
 // task streaks
 // team vs team challenges
-// metrics for teams and metrics for workspace owners
+// metrics for teams, metrics for workspace owners and individual metrics
 // badges
 // achievements
-// get stars for leveling up, spend stars in a shop with company added rewards
+// get stars for leveling up, spend stars in a shop with company/school/user added rewards
 // individual store items and team wide store items
 // animations for leveling up, completing tasks, buying from store
-// slack and discord integration
+// slack and discord integration for business plans only?
 // 2FA and email verification
+// make sure db is secure
 
 export default function Dashboard() {
 	const { user, logout } = useAuth();
